@@ -1,0 +1,16 @@
+# Unrelated legacy folders & local reports
+/android-downloader/
+/setup/
+/zeeidm-extension/
+/R3_FEASIBILITY_REPORT.md
+
+# Android / Gradle / Kotlin build artifacts & local paths
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+**/.idea/
+**/*.iml
+**/*.hprof
+.DS_Store
+Thumbs.db

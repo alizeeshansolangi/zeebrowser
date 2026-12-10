@@ -1,0 +1,1 @@
+# Keep ZeeBrowser classes clean
