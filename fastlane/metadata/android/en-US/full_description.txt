@@ -1,0 +1,23 @@
+ZeeBrowser is a lightweight, zero-bloat, privacy-first Android browser built with Kotlin, Jetpack Compose, and Android System WebView (Chromium).
+
+General & Productivity Features:
+- Clean matte UI with 4 accent themes, OLED True Black mode, and optional Bottom Address Bar.
+- Multi-tab gallery with live previews, swipe tab switching, and automatic inactive tab hibernation.
+- Zen Reader Mode extraction with one-tap Print / Save to PDF.
+- Media playback helpers: Picture-in-Picture (PiP), background audio toggle, and touch video gestures (seek, volume/brightness, 2.0x speed hold).
+- Custom UserScripts (.user.js) with URL pattern matching.
+- 1-Tap Compatibility & Network Escalation (L0 Mobile -> L1 Compatibility -> L2 Desktop + Smart DoH -> L3 Optional Proxy / Orbot Tunnel).
+
+Parallel Download & Media Engine:
+- Up to 16 parallel HTTP Range streams with pause/resume and per-segment progress.
+- Media Grabber for MP4 and HLS (.m3u8) adaptive streams with AES-128 support and automatic temp chunk cleanup.
+- Permanent file deletion directly from phone storage & MediaStore.
+
+Privacy & Security:
+- Built-in Ad-Shield, Redirect Guard, Custom Hosts Blocklist support, Per-Site Rules, and Element Zapper.
+- Universal Stay-in-Browser gatekeeper prevents unwanted external app launches unless approved.
+- Hardware-Encrypted Password Vault (AES-256-GCM in AndroidKeyStore, biometric/PIN autofill, Chrome CSV & encrypted backup export/import).
+- Biometric-locked Private Vault (.nomedia sandboxed storage, auto-stops & locks on screen off, zero-trace overwrite delete).
+- Ghost Mode, Clean Links tracker stripping, Anti-Fingerprinting, Recents Blur (FLAG_SECURE), and 3-Level Emergency Burn.
+- Explicit Exit (0% Battery) destroys WebViews and pauses timers to prevent background drain.
+- Local JSON Diagnostic Log Collector in Settings -> Logs & Debug.

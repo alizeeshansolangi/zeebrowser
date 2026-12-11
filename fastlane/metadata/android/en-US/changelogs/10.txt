@@ -1,0 +1,5 @@
+- Built & signed official v3.3.0 Release APK (IzzyOnDroid-ready)
+- Fixed L0 & L1 viewport handling for true mobile layout rendering
+- Added permanent MediaStore/Vault file deletion with confirmation prompt & storage verification
+- Added local JSON Diagnostic Log Collector in Settings -> Logs & Debug (Save, Copy, Share, Clear)
+- Fixed Vault video player lifecycle pause/lock on screen off

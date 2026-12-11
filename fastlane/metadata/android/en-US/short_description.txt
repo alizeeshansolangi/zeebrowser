@@ -1,0 +1,1 @@
+Zero-bloat Android browser with 16-thread downloader, Vault & Emergency Burn.

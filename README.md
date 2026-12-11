@@ -55,7 +55,10 @@
 
 ## Install APK
 
-Download **[`ZeeBrowser.apk`](./ZeeBrowser.apk)** (`v3.3.0`, `versionCode 10`, Android 7.0+ / API 24–35) directly from this repository and install it on your Android device.
+Download the signed Release APK (**`ZeeBrowser-v3.3.0.apk`**, `versionCode 10`, Android 7.0+ / API 24–35) directly from:
+
+- **[GitHub Releases (Latest Signed APK)](https://github.com/alizeeshansolangi/zeebrowser/releases/latest)**
+- Or directly in the repo root: **[`ZeeBrowser-v3.3.0.apk`](./ZeeBrowser-v3.3.0.apk)**
 
 ---
 
@@ -65,6 +68,6 @@ Requires **JDK 17**, **Android SDK (API 35)**, and **Gradle 8.9+**:
 
 ```bash
 cd zeebrowser-app
-gradle assembleDebug testDebugUnitTest lintDebug --no-daemon
+gradle assembleRelease testDebugUnitTest lintDebug --no-daemon
 ```
 

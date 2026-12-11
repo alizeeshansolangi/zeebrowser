@@ -1,7 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.inputStream().use { load(it) }
+    }
 }
 
 android {
@@ -20,6 +29,26 @@ android {
         }
     }
 
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    signingConfigs {
+        create("release") {
+            val sf = keystoreProps.getProperty("storeFile") ?: System.getenv("ZEE_STORE_FILE")
+            val sp = keystoreProps.getProperty("storePassword") ?: System.getenv("ZEE_STORE_PASSWORD")
+            val ka = keystoreProps.getProperty("keyAlias") ?: System.getenv("ZEE_KEY_ALIAS")
+            val kp = keystoreProps.getProperty("keyPassword") ?: System.getenv("ZEE_KEY_PASSWORD")
+            if (!sf.isNullOrBlank() && !sp.isNullOrBlank() && !ka.isNullOrBlank() && !kp.isNullOrBlank()) {
+                storeFile = rootProject.file(sf)
+                storePassword = sp
+                keyAlias = ka
+                keyPassword = kp
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -27,6 +56,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfigs.findByName("release")?.let { cfg ->
+                if (cfg.storeFile != null) {
+                    signingConfig = cfg
+                }
+            }
         }
         debug {
             isMinifyEnabled = false

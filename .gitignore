@@ -4,6 +4,11 @@
 /zeeidm-extension/
 /R3_FEASIBILITY_REPORT.md
 
+# Signing keys & credentials (NEVER commit)
+*.jks
+*.keystore
+**/keystore.properties
+
 # Android / Gradle / Kotlin build artifacts & local paths
 **/.gradle/
 **/.kotlin/

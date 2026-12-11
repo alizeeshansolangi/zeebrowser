@@ -1,0 +1,38 @@
+name: Publish Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish GitHub Release with Signed APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          APK_FILE="ZeeBrowser-${TAG}.apk"
+          if [ ! -f "$APK_FILE" ]; then
+            APK_FILE="ZeeBrowser.apk"
+          fi
+          NOTES_FILE=""
+          NOTES_CANDIDATE="fastlane/metadata/android/en-US/changelogs/10.txt"
+          if [ -f "$NOTES_CANDIDATE" ]; then
+            NOTES_FILE="--notes-file $NOTES_CANDIDATE"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --title "ZeeBrowser $TAG" \
+              $NOTES_FILE
+          fi
